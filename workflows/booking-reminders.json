@@ -1,0 +1,11 @@
+{
+  "name": "Good Hours | Booking confirmation and reminders (demo)",
+  "nodes": [
+    {"parameters":{"httpMethod":"POST","path":"good-hours-booking","responseMode":"responseNode","options":{}},"id":"booking-webhook","name":"Booking created","type":"n8n-nodes-base.webhook","typeVersion":2,"position":[0,250]},
+    {"parameters":{"jsCode":"const b=$json.body??$json;\nconst required=['bookingId','service','date','startTime','email'];\nconst missing=required.filter(k=>!b[k]);\nif(missing.length) throw new Error(`Missing: ${missing.join(', ')}`);\nreturn [{json:{...b,confirmationQueued:true,reminderAt:'24 hours before start',humanReviewRequired:false,demoOnly:true}}];"},"id":"normalize","name":"Validate booking and set reminder","type":"n8n-nodes-base.code","typeVersion":2,"position":[260,250]},
+    {"parameters":{"respondWith":"json","responseBody":"={{ { ok: true, bookingId: $json.bookingId, confirmationQueued: true, reminderAt: $json.reminderAt, message: 'Booking confirmed; customer reminder queued.' } }}","options":{"responseCode":201}},"id":"respond","name":"Confirm to website","type":"n8n-nodes-base.respondToWebhook","typeVersion":1.1,"position":[540,250]},
+    {"parameters":{"content":"DEMO SCAFFOLD: Connect a persistent booking store, a scheduler/wait node, and an approved email or WhatsApp provider. On cancellation, cancel the queued reminder and free the slot. Keep customer contact details out of AI prompts.","height":160,"width":420},"id":"note","name":"Production setup notes","type":"n8n-nodes-base.stickyNote","typeVersion":1,"position":[10,20]}
+  ],
+  "connections":{"Booking created":{"main":[[{"node":"Validate booking and set reminder","type":"main","index":0}]]},"Validate booking and set reminder":{"main":[[{"node":"Confirm to website","type":"main","index":0}]]}},
+  "active":false,"settings":{"executionOrder":"v1"},"versionId":"good-hours-demo-v1"
+}
