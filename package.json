@@ -3,7 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
-  "scripts": { "dev": "node --env-file-if-exists=.env --watch server.js", "start": "node --env-file-if-exists=.env server.js" },
-  "dependencies": { "better-sqlite3": "^13.0.3", "express": "^5.2.1" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "express": "^5.2.1",
+    "@netlify/blobs": "^11.1.12"
+  }
 }

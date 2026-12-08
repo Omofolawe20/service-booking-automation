@@ -41,6 +41,6 @@ To enable optional Gemini preparation briefs, add your own `GEMINI_API_KEY` to `
 
 The booking event creates a confirmation and reminder queue record. A separate scheduler or n8n instance must deliver reminders at the right time. Customer details are not sent to AI. The app checks conflicts server-side so two visitors cannot reserve overlapping demo appointments.
 
-## Hosting notes
+## Netlify deployment
 
-The current app is a Node server with local SQLite persistence. Before publishing on Netlify, move persistence to a hosted database and adapt the API to Netlify Functions. Do not use real customer or health information in the public demo.
+The site publishes from `public/`; `/api/*` routes run as Netlify Functions and persist demo bookings and events in Netlify Blobs. Submitted names and email addresses are discarded; dashboard rows use a generic demo label. This is a public portfolio demo, not a live booking service. Netlify Blobs does not provide transactional locking for overlapping writes, so simultaneous bookings may race. Do not use it to accept real appointments or customer data.
